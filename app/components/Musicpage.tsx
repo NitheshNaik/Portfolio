@@ -4,6 +4,7 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import Image from "next/image";
 import Header from "./header";
+import { remoteImageLoader } from "../lib/imageLoaders";
 
 // ─── types ───────────────────────────────────────────────────────────────────
 
@@ -156,6 +157,7 @@ function ArtistCard({
     >
       {artist.coverUrl ? (
         <Image
+          loader={remoteImageLoader}
           src={artist.coverUrl}
           alt={artist.name}
           fill
@@ -256,6 +258,7 @@ function AlbumCard({
       >
         {album.coverUrl ? (
           <Image
+            loader={remoteImageLoader}
             src={album.coverUrl}
             alt={album.title}
             fill
@@ -364,6 +367,7 @@ function SongRow({
       >
         {song.coverUrl ? (
           <Image
+            loader={remoteImageLoader}
             src={song.coverUrl}
             alt={song.title}
             fill

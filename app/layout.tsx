@@ -2,20 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ClientBody from "./ClientBody";
 import SiteFooter from "./components/SiteFooter";
+import { SITE_URL } from "./lib/site";
 
-// Set NEXT_PUBLIC_SITE_URL to your real domain once deployed.
-// On Vercel the production URL is picked up automatically.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 
 const description =
   "Nithesh Naik: Software Engineer & AI Architect in Bengaluru. Multi-agent AI systems, distributed backends, and full-stack apps.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Nithesh Naik · Software Engineer & AI Architect",
     template: "%s · Nithesh Naik",

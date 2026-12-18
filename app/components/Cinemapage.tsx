@@ -4,6 +4,7 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Header from "./header";
+import { remoteImageLoader } from "../lib/imageLoaders";
 
 // ─── types ───────────────────────────────────────────────────────────────────
 
@@ -276,6 +277,7 @@ function BottomSheet({
           >
             {entry.posterUrl ? (
               <Image
+                loader={remoteImageLoader}
                 src={entry.posterUrl}
                 alt={entry.title}
                 fill
@@ -744,6 +746,7 @@ function MovieCard({
         >
           {entry.posterUrl ? (
             <Image
+              loader={remoteImageLoader}
               src={entry.posterUrl}
               alt={entry.title}
               fill
