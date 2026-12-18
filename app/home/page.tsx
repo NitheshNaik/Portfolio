@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Header from "../components/header";
-import HexBackground from "../components/Hexbackground";
+import Link from "next/link";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const TECHS = [
@@ -54,8 +54,11 @@ function useTypewriter(text: string, speed = 80, startDelay = 400) {
 
   useEffect(() => {
     let i = 0;
+    let interval: ReturnType<typeof setInterval> | undefined;
+    setDisplayed("");
+    setDone(false);
     const timeout = setTimeout(() => {
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         setDisplayed(text.slice(0, i + 1));
         i++;
         if (i >= text.length) {
@@ -63,9 +66,11 @@ function useTypewriter(text: string, speed = 80, startDelay = 400) {
           setDone(true);
         }
       }, speed);
-      return () => clearInterval(interval);
     }, startDelay);
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      if (interval) clearInterval(interval);
+    };
   }, [text, speed, startDelay]);
 
   return { displayed, done };
@@ -218,12 +223,10 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col transition-colors duration-300">
-      <HexBackground accentColor={accent} isDark={isDark} />
-
       <div className="relative" style={{ zIndex: 1 }}>
         <Header />
 
-        <main className="flex justify-center px-4 pt-36 pb-24 sm:px-10 md:px-16 lg:px-32">
+        <main id="main" className="flex justify-center px-4 pt-36 pb-24 sm:px-10 md:px-16 lg:px-32">
           <div className="w-full max-w-3xl font-mono">
             {/* ── HERO ── */}
             <section className="mb-16">
@@ -272,25 +275,25 @@ export default function HomePage() {
                   Aura Cloud
                 </a>
                 . Explore my{" "}
-                <a
+                <Link
                   href="/project"
                   style={{ color: accent }}
                   className="hover:opacity-75 transition-opacity"
                 >
                   projects
-                </a>{" "}
+                </Link>{" "}
                 here.
               </p>
 
               <div className="flex gap-3 flex-wrap opacity-0 animate-[fadeup_0.5s_ease_2.4s_forwards]">
-                <a
+                <Link
                   href="/project"
                   className="px-5 py-2 text-sm rounded transition-opacity hover:opacity-75"
                   style={{ border: `1px solid ${accent}`, color: accent }}
                 >
                   View Projects →
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/resume"
                   className="px-5 py-2 text-sm rounded transition-opacity hover:opacity-75"
                   style={{
@@ -299,7 +302,7 @@ export default function HomePage() {
                   }}
                 >
                   Resume
-                </a>
+                </Link>
               </div>
             </section>
 
@@ -422,6 +425,8 @@ export default function HomePage() {
                             className="w-full text-left cursor-pointer"
                             role="button"
                             tabIndex={0}
+                            aria-expanded={isOpen}
+                            aria-label={`${exp.company}, ${exp.role}. ${isOpen ? "Hide" : "Show"} details`}
                             onKeyDown={(e) => {
                               if (e.key === "Enter" || e.key === " ") {
                                 e.preventDefault();

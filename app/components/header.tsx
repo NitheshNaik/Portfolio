@@ -3,24 +3,33 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { OPEN_PALETTE_EVENT } from "./CommandPalette";
 
 export default function Header() {
   const pathname = usePathname();
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isMac, setIsMac] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem("theme");
-    const systemDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-    const prefersDark = saved ? saved === "dark" : systemDark;
-    setIsDark(prefersDark);
-    document.documentElement.classList.toggle("dark", prefersDark);
+    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
+    // Theme is applied before paint by the script in layout.tsx;
+    // here we just mirror it (and stay in sync if the terminal changes it).
+    const html = document.documentElement;
+    const sync = () => setIsDark(html.classList.contains("dark"));
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
   }, []);
+
+  const openPalette = () => {
+    setMenuOpen(false);
+    window.dispatchEvent(new Event(OPEN_PALETTE_EVENT));
+  };
 
   // Close menu on route change
   useEffect(() => {
@@ -49,6 +58,7 @@ export default function Header() {
     { href: "/resume", label: "resume" },
     { href: "/project", label: "projects" },
     { href: "/cinema", label: "cinema" },
+    { href: "/music", label: "music" },
   ];
 
   const navColor = isDark ? "#9ca3af" : "#374151";
@@ -82,7 +92,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden sm:flex items-center gap-6">
+          <nav aria-label="Main" className="hidden sm:flex items-center gap-6">
             {navItems.map(({ href, label }) => {
               const isActive =
                 pathname === href || pathname.startsWith(`${href}/`);
@@ -92,6 +102,7 @@ export default function Header() {
                   href={href}
                   className="relative transition-colors duration-150 hover:opacity-75"
                   style={{ color: isActive ? activeColor : navColor }}
+                  aria-current={isActive ? "page" : undefined}
                 >
                   {label}
                   {isActive && (
@@ -109,9 +120,23 @@ export default function Header() {
           <div className="flex items-center gap-4">
             {mounted && (
               <button
+                type="button"
+                onClick={openPalette}
+                className="hidden sm:inline-flex items-center text-[10px] px-1.5 py-0.5 rounded transition-opacity hover:opacity-75"
+                style={{ color: toggleColor, border: `1px solid ${borderColor}` }}
+                aria-label="Open command terminal"
+                title="Open terminal"
+              >
+                {isMac ? "⌘K" : "ctrl K"}
+              </button>
+            )}
+            {mounted && (
+              <button
+                type="button"
                 onClick={toggleTheme}
                 className="text-xs transition-colors duration-150 hover:opacity-75"
                 style={{ color: toggleColor }}
+                aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
               >
                 {isDark ? "light" : "dark"}
               </button>
@@ -120,9 +145,11 @@ export default function Header() {
             {/* Hamburger — mobile only */}
             <button
               className="sm:hidden flex flex-col justify-center gap-[5px] w-5 h-5 transition-opacity hover:opacity-70"
+              type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               {menuOpen ? (
                 // ✕ close icon
@@ -155,7 +182,9 @@ export default function Header() {
 
         {/* ── Mobile dropdown ── */}
         {menuOpen && (
-          <div
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile"
             className="sm:hidden mt-2 rounded-2xl px-5 py-4 flex flex-col gap-4"
             style={pillStyle}
           >
@@ -169,6 +198,7 @@ export default function Header() {
                   className="transition-colors duration-150 hover:opacity-75"
                   style={{ color: isActive ? activeColor : navColor }}
                   onClick={() => setMenuOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
                 >
                   {isActive && (
                     <span className="mr-1" style={{ color: activeColor }}>
@@ -179,7 +209,15 @@ export default function Header() {
                 </Link>
               );
             })}
-          </div>
+            <button
+              type="button"
+              onClick={openPalette}
+              className="text-left transition-colors duration-150 hover:opacity-75"
+              style={{ color: navColor }}
+            >
+              terminal <span style={{ color: activeColor }}>&gt;_</span>
+            </button>
+          </nav>
         )}
       </div>
     </header>

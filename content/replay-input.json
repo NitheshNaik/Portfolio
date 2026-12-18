@@ -1,0 +1,53 @@
+{
+  "year": 2026,
+  "topArtists": [
+    { "rank": 1, "name": "The Weeknd", "minutes": 520, "cacheKey": "artist::the weeknd" },
+    { "rank": 2, "name": "Kanye West", "minutes": 259, "cacheKey": "artist::kanye west" },
+    { "rank": 3, "name": "Don Toliver", "minutes": 220, "cacheKey": "artist::don toliver" },
+    { "rank": 4, "name": "Kendrick Lamar", "minutes": 219, "cacheKey": "artist::kendrick lamar" },
+    { "rank": 5, "name": "Travis Scott", "minutes": null, "cacheKey": "artist::travis scott" },
+    { "rank": 6, "name": "Metro Boomin", "minutes": null, "cacheKey": "artist::metro boomin" },
+    { "rank": 7, "name": "Future", "minutes": null, "cacheKey": "artist::future" },
+    { "rank": 8, "name": "J. Cole", "minutes": null, "cacheKey": "artist::j. cole" },
+    { "rank": 9, "name": "Arijit Singh", "minutes": null, "cacheKey": "artist::arijit singh" },
+    { "rank": 10, "name": "Drake", "minutes": null, "cacheKey": "artist::drake" },
+    { "rank": 11, "name": "Tame Impala", "minutes": null, "cacheKey": "artist::tame impala" },
+    { "rank": 12, "name": "A$AP Rocky", "minutes": null, "cacheKey": "artist::a$ap rocky" },
+    { "rank": 13, "name": "Young Thug", "minutes": null, "cacheKey": "artist::young thug" },
+    { "rank": 14, "name": "Kid Cudi", "minutes": null, "cacheKey": "artist::kid cudi" },
+    { "rank": 15, "name": "Playboi Carti", "minutes": null, "cacheKey": "artist::playboi carti" },
+    { "rank": 16, "name": "21 Savage", "minutes": null, "cacheKey": "artist::21 savage" },
+    { "rank": 17, "name": "Baby Keem", "minutes": null, "cacheKey": "artist::baby keem" },
+    { "rank": 18, "name": "Tyler, The Creator", "minutes": null, "cacheKey": "artist::tyler, the creator" },
+    { "rank": 19, "name": "Talha Anjum", "minutes": null, "cacheKey": "artist::talha anjum" },
+    { "rank": 20, "name": "Atif Aslam", "minutes": null, "cacheKey": "artist::atif aslam" }
+  ],
+  "topAlbums": [
+    { "rank": 1, "title": "OCTANE", "artist": "Don Toliver", "minutes": 46, "explicit": true },
+    { "rank": 2, "title": "Ek Tha Raja", "artist": "Badshah", "minutes": 34, "explicit": true },
+    { "rank": 3, "title": "25 IN 26 - EP", "artist": "Reble", "minutes": 32, "explicit": true },
+    { "rank": 4, "title": "Lamberghini (feat. Ragini) - Single", "artist": "The Doorbeen", "minutes": 31, "explicit": false },
+    { "rank": 5, "title": "Cheater (feat. Harsh Gujral)", "artist": "Chitranshi & Khullar G", "minutes": 30, "explicit": false }
+  ],
+  "topSongs": [
+    { "rank": 1, "title": "Khat", "artist": "Navjot Ahuja", "plays": 15, "explicit": false },
+    { "rank": 2, "title": "EARFQUAKE", "artist": "Tyler, The Creator", "plays": 13, "explicit": true },
+    { "rank": 3, "title": "Kamikaze", "artist": "Nanku & Faizan", "plays": 13, "explicit": true },
+    { "rank": 4, "title": "Pyar Ki Si", "artist": "Nanku & Lambo Drive", "plays": 12, "explicit": false },
+    { "rank": 5, "title": "B.E.D.", "artist": "Jacquees", "plays": 12, "explicit": true, "cacheKey": "song::b.e.d.::jacquees" },
+    { "rank": 6, "title": "Heartless", "artist": "Kanye West", "plays": 12, "explicit": false, "cacheKey": "song::heartless::kanye west" },
+    { "rank": 7, "title": "Pyar Encore", "artist": "Nanku & Lambo Drive", "plays": 11, "explicit": false },
+    { "rank": 8, "title": "Cry For Me", "artist": "The Weeknd", "plays": 11, "explicit": true, "cacheKey": "song::cry for me::the weeknd" },
+    { "rank": 9, "title": "Loser", "artist": "Tame Impala", "plays": 11, "explicit": true, "cacheKey": "song::loser::tame impala" },
+    { "rank": 10, "title": "Wants and Needs (feat. Lil Baby)", "artist": "Drake", "plays": 11, "explicit": true, "cacheKey": "song::wants and needs (feat. lil baby)::drake" },
+    { "rank": 11, "title": "Surround Sound (feat. 21 Savage & Baby Tate)", "artist": "JID", "plays": 10, "explicit": true, "cacheKey": "song::surround sound (feat. 21 savage & baby tate)::jid" },
+    { "rank": 12, "title": "Lamberghini (feat. Ragini)", "artist": "The Doorbeen", "plays": 10, "explicit": false }
+  ],
+  "topGenres": [
+    { "rank": 1, "name": "Hip-Hop" },
+    { "rank": 2, "name": "Bollywood" },
+    { "rank": 3, "name": "R&B & Soul" },
+    { "rank": 4, "name": "Indian Pop" },
+    { "rank": 5, "name": "Pop" }
+  ]
+}

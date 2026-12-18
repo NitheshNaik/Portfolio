@@ -133,7 +133,8 @@ export default function HexBackground({
       canvas.height = S.H * dpr;
       canvas.style.width = S.W + "px";
       canvas.style.height = S.H + "px";
-      ctx.scale(dpr, dpr);
+      // setTransform (not scale) so repeated resizes don't compound the DPR scaling
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       S.hexes = buildGrid(S.W, S.H, S.isMobile);
     }
 

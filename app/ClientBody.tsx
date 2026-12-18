@@ -2,6 +2,8 @@
 
 import { Geist, Geist_Mono } from "next/font/google";
 import HexBackground from "../app/components/Hexbackground";
+import BootSequence from "./components/BootSequence";
+import CommandPalette from "./components/CommandPalette";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,11 +22,16 @@ export default function ClientBody({
 }) {
   return (
     <div className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      {/* Background */}
-      <HexBackground isDark={true} accentColor="#4ade80" />
+      <BootSequence />
+
+      {/* Background, no props: follows the <html class="dark"> theme automatically */}
+      <HexBackground />
 
       {/* Content */}
       <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
+
+      {/* Ctrl+K / ⌘K terminal */}
+      <CommandPalette />
     </div>
   );
 }

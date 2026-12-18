@@ -2,7 +2,7 @@ import CinemaPage, { MovieStatsData } from "../components/Cinemapage";
 import movieStats from "../../content/movie-stats.json";
 
 export const metadata = {
-  title: "Cinema · Nithesh Naik",
+  title: "Cinema",
   description: "My Letterboxd watch history, watchlist, and film stats",
 };
 

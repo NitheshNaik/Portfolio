@@ -186,6 +186,16 @@ function BottomSheet({
     };
   }, [entry]);
 
+  // Esc closes the sheet
+  useEffect(() => {
+    if (!entry) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [entry, onClose]);
+
   if (!entry) return null;
 
   const cfg = SECTION_CONFIG[sectionType];
@@ -214,6 +224,9 @@ function BottomSheet({
 
       {/* sheet */}
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${entry.title} details`}
         style={{
           position: "fixed",
           bottom: 0,
@@ -367,7 +380,7 @@ function BottomSheet({
 
             {/* Ratings */}
             <div className="flex items-center gap-3 mb-3">
-              {entry.rating !== null && entry.rating !== undefined ? (
+              {typeof entry.rating === "number" && entry.rating > 0 ? (
                 <div className="flex items-center gap-1.5">
                   <span
                     style={{
@@ -679,6 +692,20 @@ function MovieCard({
   return (
     <div
       onClick={handleClick}
+      role="button"
+      tabIndex={0}
+      aria-pressed={isTouch ? undefined : flipped}
+      aria-label={`${entry.title} (${entry.year})${
+        typeof entry.rating === "number" && entry.rating > 0
+          ? `, rated ${entry.rating} of 5`
+          : ""
+      }. ${isTouch ? "Show details" : flipped ? "Flip back" : "Flip for details"}`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
       className="relative w-full aspect-[2/3] sm:w-[88px] sm:h-[132px] sm:aspect-auto flex-shrink-0 cursor-pointer"
       style={{
         perspective: 700,
@@ -752,7 +779,7 @@ function MovieCard({
           )}
 
           {/* rating badge on front */}
-          {entry.rating !== null && entry.rating !== undefined ? (
+          {typeof entry.rating === "number" && entry.rating > 0 ? (
             <div
               style={{
                 position: "absolute",
@@ -1030,7 +1057,9 @@ function CinemaSection({
     <div ref={sectionRef} className="mb-12 scroll-mt-28">
       {/* Section Header Toggle */}
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
         className="flex items-center gap-2 w-full text-left mb-4"
         style={{
           background: "none",
@@ -1207,7 +1236,7 @@ export default function CinemaPage({ data }: { data: MovieStatsData }) {
     <div className="min-h-screen flex flex-col transition-colors duration-300 font-mono">
       <Header />
 
-      <main className="flex justify-center px-4 pt-36 pb-24 sm:px-10 md:px-16 lg:px-32">
+      <main id="main" className="flex justify-center px-4 pt-36 pb-24 sm:px-10 md:px-16 lg:px-32">
         <div className="w-full max-w-3xl">
           {/* ── Hero ── */}
           <section style={{ marginBottom: "3.5rem" }}>

@@ -1,0 +1,806 @@
+{
+  "year": 2026,
+  "topArtists": [
+    {
+      "rank": 1,
+      "name": "The Weeknd",
+      "minutes": 520,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/2a/aa/b4/2aaab42a-a4cb-a600-4a25-d78961495960/18UMGIM17204.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 2,
+      "name": "Kanye West",
+      "minutes": 259,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4d/75/2d/4d752db1-022d-f65d-40a1-a2390f01427a/13UAEIM26465.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 3,
+      "name": "Don Toliver",
+      "minutes": 220,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/c1/dd/00c1dd09-3f86-7288-01dc-63b9f4262f57/075679599377.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 4,
+      "name": "Kendrick Lamar",
+      "minutes": 219,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/50/c2/cc/50c2cc95-3658-9417-0d4b-831abde44ba1/24UM1IM28978.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 5,
+      "name": "Travis Scott",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/49/8f/e7498f65-df8f-bead-d6e3-2a8d4d642a79/886447235317.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 6,
+      "name": "Metro Boomin",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c9/ca/6b/c9ca6b51-87a9-4a13-d37f-24535687023d/23UMGIM63882.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 7,
+      "name": "Future",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/32/cb/9d/32cb9d04-ef0f-93bb-fd2f-19b395785025/075679956187.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 8,
+      "name": "J. Cole",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3c/4e/6c/3c4e6c35-c1cf-49f9-8cbb-524b1db743f5/18UMGIM69899.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 9,
+      "name": "Arijit Singh",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/01/ef/35/01ef35ac-c046-656c-638f-928c4af51c8d/196589554871.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 10,
+      "name": "Drake",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9f/e2/93/9fe2935e-da8e-8951-26cc-3454c52a2831/21UMGIM18577.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 11,
+      "name": "Tame Impala",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/af/23/54/af235448-23b3-a3bf-0738-87f6c44a4bbc/5056556187486_cover.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 12,
+      "name": "A$AP Rocky",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d3/91/9c/d3919c54-3426-07a2-91a4-b4e46b2a8d34/886447076453.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 13,
+      "name": "Young Thug",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/39/f9/4d/39f94db0-5d28-4247-9d7c-950cd33a36a0/075679837325.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 14,
+      "name": "Kid Cudi",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/8c/97/4f8c9778-cefe-51a7-b17b-7093154aad7c/09UMGIM33417.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 15,
+      "name": "Playboi Carti",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c1/f6/a1/c1f6a1ab-7a7b-a727-2330-aa76a929800a/24UM1IM01668.rgb.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 16,
+      "name": "21 Savage",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/90/e6/a6/90e6a666-f0dc-a63b-3fd9-63b701f68f85/859735827433_cover.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 17,
+      "name": "Baby Keem",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/86/97/c7/8697c7d8-2565-118e-b461-bfcc22193cfe/196874126554.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 18,
+      "name": "Tyler, The Creator",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/08/7b/a9/087ba948-a90b-75f4-c379-e1534e175e86/886447326008.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 19,
+      "name": "Talha Anjum",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/d4/f3/69/d4f36986-1fe2-0b4c-a2cf-54192ded03ae/artwork.jpg/600x600bb.jpg"
+    },
+    {
+      "rank": 20,
+      "name": "Atif Aslam",
+      "minutes": null,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/38/44/21/384421ca-69a0-83f2-0a34-88653d45db97/8901854001385.jpg/600x600bb.jpg"
+    }
+  ],
+  "topAlbums": [
+    {
+      "rank": 1,
+      "title": "OCTANE",
+      "artist": "Don Toliver",
+      "minutes": 46,
+      "explicit": true,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/c1/dd/00c1dd09-3f86-7288-01dc-63b9f4262f57/075679599377.jpg/600x600bb.jpg",
+      "releaseYear": "2026",
+      "genre": "Hip-Hop/Rap",
+      "appleMusicUrl": "https://music.apple.com/us/album/octane/1873328276?uo=4"
+    },
+    {
+      "rank": 2,
+      "title": "Ek Tha Raja",
+      "artist": "Badshah",
+      "minutes": 34,
+      "explicit": true,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a9/c7/32/a9c732cc-d880-1ee4-ff22-d01593ac6341/24UMGIM22464.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2024",
+      "genre": "Hip-Hop/Rap",
+      "appleMusicUrl": "https://music.apple.com/in/album/ek-tha-raja/1736449575"
+    },
+    {
+      "rank": 3,
+      "title": "25 IN 26 - EP",
+      "artist": "Reble",
+      "minutes": 32,
+      "explicit": true,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ac/2a/3f/ac2a3f4a-1010-baf2-5ee6-12de2f696771/075679548078.jpg/600x600bb.jpg",
+      "releaseYear": "2026",
+      "genre": "Hip-Hop/Rap",
+      "appleMusicUrl": "https://music.apple.com/in/album/25-in-26-ep/6829067990"
+    },
+    {
+      "rank": 4,
+      "title": "Lamberghini (feat. Ragini) - Single",
+      "artist": "The Doorbeen",
+      "minutes": 31,
+      "explicit": false,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e9/7c/7a/e97c7abd-72e2-2826-16e1-8a16952a73e9/8902633281295.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "genre": "Indian Pop",
+      "appleMusicUrl": "https://music.apple.com/us/album/lamberghini-feat-ragini-single/1417334102?uo=4"
+    },
+    {
+      "rank": 5,
+      "title": "Cheater (feat. Harsh Gujral)",
+      "artist": "Chitranshi & Khullar G",
+      "minutes": 30,
+      "explicit": false,
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/75/ec/ab75ece4-caf6-c43a-fbc0-cd528bdf8586/5034644774701.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "genre": "Indian Pop",
+      "appleMusicUrl": "https://music.apple.com/us/album/cheater-feat-harsh-gujral-single/1821499405?uo=4"
+    }
+  ],
+  "topSongs": [
+    {
+      "rank": 1,
+      "title": "Khat",
+      "artist": "Navjot Ahuja",
+      "album": "Khat - Single",
+      "genre": "Indian Pop",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ea/01/29/ea012994-51e8-6883-e1e1-c71fdd51754f/5026854264479.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "appleMusicUrl": "https://music.apple.com/us/album/khat/1854466374?i=1854466376&uo=4",
+      "plays": 15,
+      "explicit": false
+    },
+    {
+      "rank": 2,
+      "title": "EARFQUAKE",
+      "artist": "Tyler, The Creator",
+      "album": "IGOR",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0c/06/05/0c060581-6242-6a2a-a677-20170f2cf8da/886447710180.jpg/600x600bb.jpg",
+      "releaseYear": "2019",
+      "appleMusicUrl": "https://music.apple.com/us/album/earfquake/1463409338?i=1463409350&uo=4",
+      "plays": 13,
+      "explicit": true
+    },
+    {
+      "rank": 3,
+      "title": "Kamikaze",
+      "artist": "Nanku & Faizan",
+      "album": null,
+      "genre": "Other",
+      "coverUrl": null,
+      "releaseYear": null,
+      "appleMusicUrl": null,
+      "plays": 13,
+      "explicit": true
+    },
+    {
+      "rank": 4,
+      "title": "Pyar Ki Si",
+      "artist": "Nanku & Lambo Drive",
+      "album": "Pyar N' Stuff",
+      "genre": "Indian Pop",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/a4/6e/e8a46ec7-1c02-c9c8-945f-07e8bd8ba17a/5026854641027.jpg/600x600bb.jpg",
+      "releaseYear": "2026",
+      "appleMusicUrl": "https://music.apple.com/us/album/pyar-ki-si/1873988582?i=1873989136&uo=4",
+      "plays": 12,
+      "explicit": false
+    },
+    {
+      "rank": 5,
+      "title": "B.E.D.",
+      "artist": "Jacquees",
+      "album": "4275 (Bonus Version)",
+      "genre": "R&B/Soul",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/74/83/a4/7483a42d-8cd7-a083-5590-3e4bab8b49e5/17UM1IM51242.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/b-e-d/1435208307?i=1435208602&uo=4",
+      "plays": 12,
+      "explicit": true
+    },
+    {
+      "rank": 6,
+      "title": "Heartless",
+      "artist": "Kanye West",
+      "album": "808s & Heartbreak",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/4d/75/2d/4d752db1-022d-f65d-40a1-a2390f01427a/13UAEIM26465.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2008",
+      "appleMusicUrl": "https://music.apple.com/us/album/heartless/1441410287?i=1441410309&uo=4",
+      "plays": 12,
+      "explicit": false
+    },
+    {
+      "rank": 7,
+      "title": "Pyar Encore",
+      "artist": "Nanku & Lambo Drive",
+      "album": "Pyar N' Stuff",
+      "genre": "Indian Pop",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/a4/6e/e8a46ec7-1c02-c9c8-945f-07e8bd8ba17a/5026854641027.jpg/600x600bb.jpg",
+      "releaseYear": "2026",
+      "appleMusicUrl": "https://music.apple.com/us/album/pyar-encore/1873988582?i=1873989146&uo=4",
+      "plays": 11,
+      "explicit": false
+    },
+    {
+      "rank": 8,
+      "title": "Cry For Me",
+      "artist": "The Weeknd",
+      "album": "Hurry Up Tomorrow",
+      "genre": "R&B/Soul",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/13/fd/a3/13fda38d-fc63-ddc3-1cf2-c09251adc532/25UMGIM09489.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "appleMusicUrl": "https://music.apple.com/us/album/cry-for-me/1793702595?i=1793702597&uo=4",
+      "plays": 11,
+      "explicit": true
+    },
+    {
+      "rank": 9,
+      "title": "Loser",
+      "artist": "Tame Impala",
+      "album": "Loser - Single",
+      "genre": "Alternative",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/6f/a2/576fa272-91c5-658d-9d05-88d9787c0f1d/196873662978.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "appleMusicUrl": "https://music.apple.com/us/album/loser/1842957385?i=1842957386&uo=4",
+      "plays": 11,
+      "explicit": true
+    },
+    {
+      "rank": 10,
+      "title": "Wants and Needs (feat. Lil Baby)",
+      "artist": "Drake",
+      "album": "Scary Hours 2",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/9f/e2/93/9fe2935e-da8e-8951-26cc-3454c52a2831/21UMGIM18577.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2021",
+      "appleMusicUrl": "https://music.apple.com/us/album/wants-and-needs-feat-lil-baby/1556657246?i=1556658055&uo=4",
+      "plays": 11,
+      "explicit": true
+    },
+    {
+      "rank": 11,
+      "title": "Surround Sound (feat. 21 Savage & Baby Tate)",
+      "artist": "JID",
+      "album": "The Forever Story (Extended Version)",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dc/fc/6e/dcfc6ee4-b3b8-7dec-050d-f86d67c9af5b/22UMGIM84208.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2022",
+      "appleMusicUrl": "https://music.apple.com/us/album/surround-sound-feat-21-savage-baby-tate/1790782188?i=1790782410&uo=4",
+      "plays": 10,
+      "explicit": true
+    },
+    {
+      "rank": 12,
+      "title": "Lamberghini (feat. Ragini)",
+      "artist": "The Doorbeen",
+      "album": "Lamberghini (feat. Ragini) - Single",
+      "genre": "Indian Pop",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e9/7c/7a/e97c7abd-72e2-2826-16e1-8a16952a73e9/8902633281295.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/lamberghini-feat-ragini/1417334102?i=1417334564&uo=4",
+      "plays": 10,
+      "explicit": false
+    },
+    {
+      "rank": 13,
+      "title": "Like That",
+      "artist": "Future, Metro Boomin & Kendrick Lamar",
+      "album": "WE DON'T TRUST YOU",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fe/b6/46/feb64670-4fe7-bbc0-1101-c5f11bfb6905/196871937399.jpg/600x600bb.jpg",
+      "releaseYear": "2024",
+      "appleMusicUrl": "https://music.apple.com/us/album/like-that/1737320962?i=1737320971&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 14,
+      "title": "Praise The Lord (Da Shine) [feat. Skepta]",
+      "artist": "A$AP Rocky",
+      "album": "TESTING",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/d3/91/9c/d3919c54-3426-07a2-91a4-b4e46b2a8d34/886447076453.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/praise-the-lord-da-shine-feat-skepta/1388565682?i=1388566993&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 15,
+      "title": "No Role Modelz",
+      "artist": "J. Cole",
+      "album": "2014 Forest Hills Drive",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ee/28/67/ee286794-6c33-a8c2-5c37-c04f1cb5e8a6/21UM1IM54415.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2014",
+      "appleMusicUrl": "https://music.apple.com/us/album/no-role-modelz/1600772499?i=1600773036&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 16,
+      "title": "Pursuit of Happiness (Nightmare) [feat. MGMT & Ratatat]",
+      "artist": "Kid Cudi",
+      "album": "Man On the Moon: The End of Day (Deluxe Version)",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e1/cb/32/e1cb3268-1ba1-2c11-2f47-92ee469fac6a/09UMGIM33420.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2009",
+      "appleMusicUrl": "https://music.apple.com/us/album/pursuit-of-happiness-nightmare-feat-mgmt-ratatat/1443483575?i=1443484271&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 17,
+      "title": "Hot (feat. Gunna)",
+      "artist": "Young Thug",
+      "album": "So Much Fun",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/39/f9/4d/39f94db0-5d28-4247-9d7c-950cd33a36a0/075679837325.jpg/600x600bb.jpg",
+      "releaseYear": "2019",
+      "appleMusicUrl": "https://music.apple.com/us/album/hot-feat-gunna/1477895569?i=1477895573&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 18,
+      "title": "ALL RED",
+      "artist": "Playboi Carti",
+      "album": "ALL RED - Single",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c1/f6/a1/c1f6a1ab-7a7b-a727-2330-aa76a929800a/24UM1IM01668.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2024",
+      "appleMusicUrl": "https://music.apple.com/us/album/all-red/1768918762?i=1768918764&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 19,
+      "title": "No Pole",
+      "artist": "David Shannon",
+      "album": "No Pole - Single",
+      "genre": "Pop",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/bf/ac/8ebfacc8-af5d-46d9-aab6-9a570d77879a/6009553451110_Cover.jpg/600x600bb.jpg",
+      "releaseYear": "2024",
+      "appleMusicUrl": "https://music.apple.com/us/album/no-pole/1785140788?i=1785140789&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 20,
+      "title": "Cardigan",
+      "artist": "Don Toliver",
+      "album": "Heaven Or Hell",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a5/c2/a5/a5c2a541-9f56-7c98-eb01-3c3198267851/075679823908.jpg/600x600bb.jpg",
+      "releaseYear": "2020",
+      "appleMusicUrl": "https://music.apple.com/us/album/cardigan/1502318851?i=1502319159&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 21,
+      "title": "What Did I Miss?",
+      "artist": "Drake",
+      "album": "What Did I Miss? - Single",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9b/ed/a5/9beda5e9-1163-a2bd-c77b-3863bb25fc67/25UMGIM91537.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "appleMusicUrl": "https://music.apple.com/us/album/what-did-i-miss/1824600141?i=1824600142&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 22,
+      "title": "Sugar On My Tongue",
+      "artist": "Tyler, The Creator",
+      "album": "DON'T TAP THE GLASS",
+      "genre": "Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9e/2b/93/9e2b93b7-43a9-e814-e0ae-c55a1b7e17d6/196873463513.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "appleMusicUrl": "https://music.apple.com/us/album/sugar-on-my-tongue/1828766736?i=1828767309&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 23,
+      "title": "O'meri Laila",
+      "artist": "Atif Aslam & Jyotica Tangri",
+      "album": "Laila Majnu (Original Motion Picture Soundtrack)",
+      "genre": "Bollywood",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/40/79/f7407915-3efe-7888-8777-ab4ac8de9537/8718857671459.png/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/omeri-laila/1529539688?i=1529539691&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 24,
+      "title": "Like Him (feat. Lola Young)",
+      "artist": "Tyler, The Creator",
+      "album": "CHROMAKOPIA",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b6/ef/ee/b6efeefa-fc99-37d1-ad21-0d769b2a4958/196872796971.jpg/600x600bb.jpg",
+      "releaseYear": "2024",
+      "appleMusicUrl": "https://music.apple.com/us/album/like-him-feat-lola-young/1789446415?i=1789446436&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 25,
+      "title": "Gumaan",
+      "artist": "Young Stunners, Talha Anjum & Talhah Yunus",
+      "album": "Gumaan - Single",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/d4/f3/69/d4f36986-1fe2-0b4c-a2cf-54192ded03ae/artwork.jpg/600x600bb.jpg",
+      "releaseYear": "2020",
+      "appleMusicUrl": "https://music.apple.com/us/album/gumaan/1622104328?i=1622104329&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 26,
+      "title": "ORANGE SODA",
+      "artist": "Baby Keem",
+      "album": "ORANGE SODA - Single",
+      "genre": "Hip-Hop",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/fe/f8/0e/fef80e83-50db-6c77-8966-b389e95ca621/194491651954.jpg/600x600bb.jpg",
+      "releaseYear": "2019",
+      "appleMusicUrl": "https://music.apple.com/us/album/orange-soda/1488644536?i=1488644608&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 27,
+      "title": "family ties",
+      "artist": "Baby Keem & Kendrick Lamar",
+      "album": "The Melodic Blue",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c5/28/0e/c5280eeb-0a5e-9906-3bcf-0cebfe06e318/886449597543.jpg/600x600bb.jpg",
+      "releaseYear": "2021",
+      "appleMusicUrl": "https://music.apple.com/us/album/family-ties/1587040935?i=1587041261&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 28,
+      "title": "Rich N*gga Sh*t (feat. Young Thug)",
+      "artist": "21 Savage & Metro Boomin",
+      "album": "SAVAGE MODE II",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/53/ed/40/53ed4078-7d2a-076e-f9b9-ffb29e776c42/886448747703.jpg/600x600bb.jpg",
+      "releaseYear": "2020",
+      "appleMusicUrl": "https://music.apple.com/us/album/rich-n-gga-sh-t-feat-young-thug/1534263780?i=1534264271&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 29,
+      "title": "Mask Off",
+      "artist": "Future",
+      "album": "FUTURE",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/e1/fe/9d/e1fe9d22-2a74-cb1d-03c7-d804f471b160/886446376899.jpg/600x600bb.jpg",
+      "releaseYear": "2017",
+      "appleMusicUrl": "https://music.apple.com/us/album/mask-off/1205690332?i=1205690479&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 30,
+      "title": "Die For You",
+      "artist": "The Weeknd",
+      "album": "Starboy",
+      "genre": "R&B/Soul",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e2/61/f8/e261f8c1-73db-9a7a-c89e-1068f19970e0/16UMGIM67863.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2016",
+      "appleMusicUrl": "https://music.apple.com/us/album/die-for-you/1440871397?i=1440872304&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 31,
+      "title": "Overdue (feat. Travis Scott)",
+      "artist": "Metro Boomin",
+      "album": "NOT ALL HEROES WEAR CAPES (Deluxe)",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b1/e3/27/b1e3271b-b8cb-7d80-99e5-0ddd9d6e632e/00602577303210.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/overdue-feat-travis-scott/1441385303?i=1441385307&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 32,
+      "title": "Drip Too Hard",
+      "artist": "Lil Baby & Gunna",
+      "album": "Drip Harder",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/73/2f/51/732f51a6-2f11-bdf6-dffc-f8b68e22b7ad/18UMGIM62580.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/drip-too-hard/1437958608?i=1437958680&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 33,
+      "title": "Kesariya",
+      "artist": "Pritam, Arijit Singh & Amitabh Bhattacharya",
+      "album": "Brahmastra (Original Motion Picture Soundtrack)",
+      "genre": "Bollywood",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/01/ef/35/01ef35ac-c046-656c-638f-928c4af51c8d/196589554871.jpg/600x600bb.jpg",
+      "releaseYear": "2022",
+      "appleMusicUrl": "https://music.apple.com/us/album/kesariya/1648663561?i=1648663570&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 34,
+      "title": "Tunnel Vision",
+      "artist": "Kodak Black",
+      "album": "Painting Pictures",
+      "genre": "Hip-Hop",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/eb/10/97/eb1097b7-e6fd-b748-a368-302317df387d/075679899231.jpg/600x600bb.jpg",
+      "releaseYear": "2017",
+      "appleMusicUrl": "https://music.apple.com/us/album/tunnel-vision/1221488245?i=1221488260&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 35,
+      "title": "CARNIVAL (feat. Rich The Kid, Playboi Carti)",
+      "artist": "¥$, Kanye West & Ty Dolla $ign",
+      "album": "CARNIVAL PACK (feat. Rich The Kid, Playboi Carti) - EP",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/f7/6f/f6f76fcf-dc13-4d21-e34a-42351a63eb49/355402.jpg/600x600bb.jpg",
+      "releaseYear": "2024",
+      "appleMusicUrl": "https://music.apple.com/us/album/carnival-feat-rich-the-kid-playboi-carti/1762082199?i=1762082207&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 36,
+      "title": "Flashing Lights",
+      "artist": "Kanye West",
+      "album": "Graduation",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/39/25/2d/39252d65-2d50-b991-0962-f7a98a761271/00602517483507.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2007",
+      "appleMusicUrl": "https://music.apple.com/us/album/flashing-lights/1442845779?i=1442846712&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 37,
+      "title": "MIDDLE CHILD",
+      "artist": "J. Cole",
+      "album": "MIDDLE CHILD - Single",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/00/fd/ce/00fdceb3-c202-ae9a-052a-cce5c8622d5c/00810760037716.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2019",
+      "appleMusicUrl": "https://music.apple.com/us/album/middle-child/1450406397?i=1450406398&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 38,
+      "title": "Eventually",
+      "artist": "Tame Impala",
+      "album": "Currents",
+      "genre": "Alternative",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2015",
+      "appleMusicUrl": "https://music.apple.com/us/album/eventually/1440838039?i=1440838298&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 39,
+      "title": "Private Landing (feat. Justin Bieber & Future)",
+      "artist": "Don Toliver",
+      "album": "Love Sick",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2e/82/ad/2e82adaa-162d-80cd-59c0-a415b3ccf268/075679699916.jpg/600x600bb.jpg",
+      "releaseYear": "2023",
+      "appleMusicUrl": "https://music.apple.com/us/album/private-landing-feat-justin-bieber-future/1674022160?i=1674022541&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 40,
+      "title": "DNA.",
+      "artist": "Kendrick Lamar",
+      "album": "DAMN.",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ab/16/ef/ab16efe9-e7f1-66ec-021c-5592a23f0f9e/17UMGIM88793.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2017",
+      "appleMusicUrl": "https://music.apple.com/us/album/dna/1440881722?i=1440881990&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 41,
+      "title": "ZEZE (feat. Travis Scott & Offset)",
+      "artist": "Kodak Black",
+      "album": "Dying to Live",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8f/23/46/8f2346c7-0db4-523d-e2c7-37949293527a/075679856210.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/zeze-feat-travis-scott-offset/1446115312?i=1446115365&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 42,
+      "title": "FIELD TRIP",
+      "artist": "¥$, Kanye West & Ty Dolla $ign",
+      "album": "VULTURES 2",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/db/25/bfdb25f8-1518-d6d9-32ad-053cc9f87d88/357949.jpg/600x600bb.jpg",
+      "releaseYear": "2024",
+      "appleMusicUrl": "https://music.apple.com/us/album/field-trip/1761882317?i=1761882424&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 43,
+      "title": "Bodies",
+      "artist": "Offset & JID",
+      "album": "Bodies - Single",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1e/bc/a0/1ebca01c-b937-cfbc-ec0d-d6b6f9739060/25UMGIM77357.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "appleMusicUrl": "https://music.apple.com/us/album/bodies/1823832484?i=1823832485&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 44,
+      "title": "Dark Thoughts",
+      "artist": "Lil Tecca",
+      "album": "DOPAMINE",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/35/11/923511fa-3849-9670-d030-0500d391e818/25UMGIM81030.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2025",
+      "appleMusicUrl": "https://music.apple.com/us/album/dark-thoughts/1819514118?i=1819514237&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 45,
+      "title": "Sundress",
+      "artist": "A$AP Rocky",
+      "album": "Sundress - Single",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1a/c1/6a/1ac16a12-cfb5-269e-fa3e-ac9080ad420b/886447427460.jpg/600x600bb.jpg",
+      "releaseYear": "2018",
+      "appleMusicUrl": "https://music.apple.com/us/album/sundress/1442956429?i=1442956431&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 46,
+      "title": "Money Trees (feat. Jay Rock)",
+      "artist": "Kendrick Lamar",
+      "album": "good kid, m.A.A.d city (Deluxe Version)",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/36/86/ec/3686ec99-dec4-0a01-8b74-2d8a9a0263a7/12UMGIM52988.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2012",
+      "appleMusicUrl": "https://music.apple.com/us/album/money-trees-feat-jay-rock/1440860389?i=1440860400&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 47,
+      "title": "After Hours",
+      "artist": "The Weeknd",
+      "album": "After Hours",
+      "genre": "R&B/Soul",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/6f/bc/e6/6fbce6c4-c38c-72d8-4fd0-66cfff32f679/20UMGIM12176.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2020",
+      "appleMusicUrl": "https://music.apple.com/us/album/after-hours/1499378108?i=1499378615&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 48,
+      "title": "I Wonder",
+      "artist": "Kanye West",
+      "album": "Graduation",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/39/25/2d/39252d65-2d50-b991-0962-f7a98a761271/00602517483507.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2007",
+      "appleMusicUrl": "https://music.apple.com/us/album/i-wonder/1442845779?i=1442846336&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 49,
+      "title": "Day 'N' Nite (nightmare)",
+      "artist": "Kid Cudi",
+      "album": "Man on the Moon: The End of Day (Deluxe)",
+      "genre": "Hip-Hop/Rap",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/78/1e/36781ee4-be7e-1c54-5a4a-a262faa3a245/09UMGIM33419.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2008",
+      "appleMusicUrl": "https://music.apple.com/us/album/day-n-nite-nightmare/1472484829?i=1472484931&uo=4",
+      "plays": null,
+      "explicit": false
+    },
+    {
+      "rank": 50,
+      "title": "New Person, Same Old Mistakes",
+      "artist": "Tame Impala",
+      "album": "Currents",
+      "genre": "Alternative",
+      "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/600x600bb.jpg",
+      "releaseYear": "2015",
+      "appleMusicUrl": "https://music.apple.com/us/album/new-person-same-old-mistakes/1440838039?i=1440838708&uo=4",
+      "plays": null,
+      "explicit": false
+    }
+  ],
+  "topGenres": [
+    {
+      "rank": 1,
+      "name": "Hip-Hop"
+    },
+    {
+      "rank": 2,
+      "name": "Bollywood"
+    },
+    {
+      "rank": 3,
+      "name": "R&B & Soul"
+    },
+    {
+      "rank": 4,
+      "name": "Indian Pop"
+    },
+    {
+      "rank": 5,
+      "name": "Pop"
+    }
+  ]
+}
