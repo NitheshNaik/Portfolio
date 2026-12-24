@@ -9,5 +9,14 @@ export const metadata = {
 
 export default function Page() {
   const data = buildMusicDataFromCache(musicCache as Record<string, unknown>);
-  return <MusicPage data={data} />;
+  return (
+    <MusicPage
+      data={{
+        ...data,
+        topArtists: data.topArtists.slice(0, 5),
+        topAlbums: data.topAlbums.slice(0, 5),
+        topSongs: data.topSongs.slice(0, 10),
+      }}
+    />
+  );
 }

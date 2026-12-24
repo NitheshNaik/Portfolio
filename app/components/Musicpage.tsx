@@ -1,7 +1,7 @@
 // app/components/Musicpage.tsx
 "use client";
 
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Header from "./header";
 import { remoteImageLoader } from "../lib/imageLoaders";
@@ -433,108 +433,10 @@ function SongRow({
   return rowInner;
 }
 
-// ─── Pagination Bar ──────────────────────────────────────────────────────────
-
-function PaginationBar({
-  currentPage,
-  totalPages,
-  onPageChange,
-  isDark,
-  accent,
-}: {
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  isDark: boolean;
-  accent: string;
-}) {
-  if (totalPages <= 1) return null;
-
-  const borderCol = isDark ? "#2a2a2a" : "#e5e7eb";
-  const bgCol = isDark ? "#111" : "#f9fafb";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
-
-  const pages: number[] = [];
-  for (let i = 1; i <= totalPages; i++) pages.push(i);
-
-  return (
-    <div className="flex items-center justify-center gap-1.5 sm:gap-2 font-mono text-xs select-none">
-      <button
-        onClick={() => currentPage > 1 && onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className={`px-2.5 py-1 rounded-md border text-[11px] transition-all ${
-          currentPage === 1
-            ? "opacity-30 cursor-not-allowed"
-            : "hover:border-neutral-500 cursor-pointer active:scale-95"
-        }`}
-        style={{
-          background: bgCol,
-          borderColor: borderCol,
-          color: currentPage === 1 ? textMid : isDark ? "#e5e7eb" : "#374151",
-        }}
-      >
-        ← Prev
-      </button>
-
-      <div className="flex items-center gap-1">
-        {pages.map((p) => (
-          <button
-            key={p}
-            onClick={() => onPageChange(p)}
-            className={`min-w-[28px] h-[28px] px-1.5 rounded-md border text-center text-[11px] transition-all ${
-              p === currentPage
-                ? "font-semibold"
-                : "cursor-pointer hover:border-neutral-500 active:scale-95"
-            }`}
-            style={{
-              background: p === currentPage ? `${accent}18` : bgCol,
-              borderColor: p === currentPage ? accent : borderCol,
-              color: p === currentPage ? accent : textMid,
-            }}
-          >
-            {p}
-          </button>
-        ))}
-      </div>
-
-      <button
-        onClick={() => currentPage < totalPages && onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className={`px-2.5 py-1 rounded-md border text-[11px] transition-all ${
-          currentPage === totalPages
-            ? "opacity-30 cursor-not-allowed"
-            : "hover:border-neutral-500 cursor-pointer active:scale-95"
-        }`}
-        style={{
-          background: bgCol,
-          borderColor: borderCol,
-          color:
-            currentPage === totalPages
-              ? textMid
-              : isDark
-                ? "#e5e7eb"
-                : "#374151",
-        }}
-      >
-        Next →
-      </button>
-    </div>
-  );
-}
-
 // ─── Main Music Page ─────────────────────────────────────────────────────────
-
-const SONGS_PER_PAGE = 12;
-const DEFAULT_VISIBLE_ALBUMS = 5;
-const TOP_GENRES = 5;
 
 export default function MusicPage({ data }: { data: MusicStatsData }) {
   const [isDark, setIsDark] = useState(false);
-  const [showAllArtists, setShowAllArtists] = useState(false);
-  const [showAllAlbums, setShowAllAlbums] = useState(false);
-  const [showAllSongs, setShowAllSongs] = useState(false);
-  const [songsPage, setSongsPage] = useState(1);
-  const songsSectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -554,53 +456,12 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
   const textPri = isDark ? "#f0f0f0" : "#111827";
   const textMid = isDark ? "#9ca3af" : "#6b7280";
 
-  const visibleArtists = useMemo(
-    () => (showAllArtists ? data.topArtists : data.topArtists.slice(0, 4)),
-    [data.topArtists, showAllArtists],
-  );
-
-  const visibleAlbums = useMemo(
-    () =>
-      showAllAlbums
-        ? data.topAlbums
-        : data.topAlbums.slice(0, DEFAULT_VISIBLE_ALBUMS),
-    [data.topAlbums, showAllAlbums],
-  );
-
-  const visibleGenres = data.topGenres.slice(0, TOP_GENRES);
-
-  const totalSongPages = Math.max(
-    1,
-    Math.ceil(data.topSongs.length / SONGS_PER_PAGE),
-  );
-  const safeSongsPage = Math.min(Math.max(1, songsPage), totalSongPages);
-
-  const visibleSongs = useMemo(() => {
-    if (showAllSongs) return data.topSongs;
-    const start = (safeSongsPage - 1) * SONGS_PER_PAGE;
-    return data.topSongs.slice(start, start + SONGS_PER_PAGE);
-  }, [data.topSongs, showAllSongs, safeSongsPage]);
-
-  const songColumns = useMemo(() => {
-    const colCount = 3;
-    const perCol = Math.ceil(visibleSongs.length / colCount);
-    const cols: ReplaySong[][] = [];
-    for (let c = 0; c < colCount; c++) {
-      const slice = visibleSongs.slice(c * perCol, (c + 1) * perCol);
-      if (slice.length > 0) cols.push(slice);
-    }
-    return cols;
-  }, [visibleSongs]);
-
-  function handleSongsPageChange(nextPage: number) {
-    setSongsPage(nextPage);
-    if (songsSectionRef.current) {
-      songsSectionRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  }
+  // two columns, read top to bottom
+  const half = Math.ceil(data.topSongs.length / 2);
+  const songColumns = [
+    data.topSongs.slice(0, half),
+    data.topSongs.slice(half),
+  ].filter((col) => col.length > 0);
 
   return (
     <div className="min-h-screen flex flex-col transition-colors duration-300 font-mono">
@@ -682,32 +543,15 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
             <>
               <FadeSection delay={30}>
                 <section className="mb-12">
-                  <div className="flex items-center justify-between gap-4 mb-5">
-                    <p
-                      className="text-[10px] tracking-[0.25em] font-semibold"
-                      style={{ color: accent }}
-                    >
-                      {`// MY TOP ARTISTS OF ${data.year}`}
-                    </p>
-                    {data.topArtists.length > 4 && (
-                      <button
-                        onClick={() => setShowAllArtists((v) => !v)}
-                        className="text-[11px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer hover:opacity-80"
-                        style={{
-                          borderColor: isDark ? "#2a2a2a" : "#e5e7eb",
-                          background: isDark ? "#111" : "#fff",
-                          color: showAllArtists ? accent : textMid,
-                        }}
-                      >
-                        {showAllArtists
-                          ? "Show top 4"
-                          : `View all ${data.topArtists.length} ›`}
-                      </button>
-                    )}
-                  </div>
+                  <p
+                    className="text-[10px] tracking-[0.25em] font-semibold mb-5"
+                    style={{ color: accent }}
+                  >
+                    {`// MY TOP ARTISTS OF ${data.year}`}
+                  </p>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {visibleArtists.map((artist) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    {data.topArtists.map((artist) => (
                       <ArtistCard
                         key={`${artist.rank}-${artist.name}`}
                         artist={artist}
@@ -731,32 +575,15 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
             <>
               <FadeSection delay={45}>
                 <section className="mb-12">
-                  <div className="flex items-center justify-between gap-4 mb-5">
-                    <p
-                      className="text-[10px] tracking-[0.25em] font-semibold"
-                      style={{ color: accent }}
-                    >
-                      {`// MY TOP ALBUMS OF ${data.year}`}
-                    </p>
-                    {data.topAlbums.length > DEFAULT_VISIBLE_ALBUMS && (
-                      <button
-                        onClick={() => setShowAllAlbums((v) => !v)}
-                        className="text-[11px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer hover:opacity-80"
-                        style={{
-                          borderColor: isDark ? "#2a2a2a" : "#e5e7eb",
-                          background: isDark ? "#111" : "#fff",
-                          color: showAllAlbums ? accent : textMid,
-                        }}
-                      >
-                        {showAllAlbums
-                          ? `Show top ${DEFAULT_VISIBLE_ALBUMS}`
-                          : `View all ${data.topAlbums.length} ›`}
-                      </button>
-                    )}
-                  </div>
+                  <p
+                    className="text-[10px] tracking-[0.25em] font-semibold mb-5"
+                    style={{ color: accent }}
+                  >
+                    {`// MY TOP ALBUMS OF ${data.year}`}
+                  </p>
 
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                    {visibleAlbums.map((album) => (
+                    {data.topAlbums.map((album) => (
                       <AlbumCard
                         key={`${album.rank}-${album.title}-${album.artist}`}
                         album={album}
@@ -779,40 +606,15 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
           {data.topSongs.length > 0 && (
             <>
               <FadeSection delay={55}>
-                <section ref={songsSectionRef} className="mb-12 scroll-mt-28">
-                  <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
-                    <div>
-                      <p
-                        className="text-[10px] tracking-[0.25em] font-semibold"
-                        style={{ color: accent }}
-                      >
-                        {`// MY TOP SONGS OF ${data.year}`}
-                      </p>
-                      <p className="text-[11px] mt-1" style={{ color: textMid }}>
-                        {showAllSongs
-                          ? `Showing all ${data.topSongs.length} tracks`
-                          : `Tracks ${(safeSongsPage - 1) * SONGS_PER_PAGE + 1}–${Math.min(safeSongsPage * SONGS_PER_PAGE, data.topSongs.length)} of ${data.topSongs.length}`}
-                      </p>
-                    </div>
+                <section className="mb-12">
+                  <p
+                    className="text-[10px] tracking-[0.25em] font-semibold mb-5"
+                    style={{ color: accent }}
+                  >
+                    {`// MY TOP SONGS OF ${data.year}`}
+                  </p>
 
-                    {data.topSongs.length > SONGS_PER_PAGE && (
-                      <button
-                        onClick={() => setShowAllSongs((v) => !v)}
-                        className="text-[11px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer hover:opacity-80"
-                        style={{
-                          borderColor: isDark ? "#2a2a2a" : "#e5e7eb",
-                          background: isDark ? "#111" : "#fff",
-                          color: showAllSongs ? accent : textMid,
-                        }}
-                      >
-                        {showAllSongs
-                          ? "Paginate (12/page)"
-                          : `Expand all ${data.topSongs.length} ›`}
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-x-5 gap-y-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1">
                     {songColumns.map((col, colIdx) => (
                       <div key={colIdx} className="min-w-0">
                         {col.map((song, rowIdx) => (
@@ -827,21 +629,6 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                       </div>
                     ))}
                   </div>
-
-                  {!showAllSongs && totalSongPages > 1 && (
-                    <div
-                      className="mt-6 pt-4"
-                      style={{ borderTop: `1px solid ${divider}` }}
-                    >
-                      <PaginationBar
-                        currentPage={safeSongsPage}
-                        totalPages={totalSongPages}
-                        onPageChange={handleSongsPageChange}
-                        isDark={isDark}
-                        accent={accent}
-                      />
-                    </div>
-                  )}
                 </section>
               </FadeSection>
 
@@ -881,7 +668,7 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                   />
 
                   <div className="relative z-10 flex flex-col gap-2 sm:gap-2.5">
-                    {visibleGenres.map((genre, idx) => {
+                    {data.topGenres.map((genre, idx) => {
                       const opacity = Math.max(0.45, 1 - idx * 0.1);
                       return (
                         <div
