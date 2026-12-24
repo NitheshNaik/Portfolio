@@ -18,7 +18,9 @@ export function useIsDark() {
 
 /** Applies a theme the same way the Header toggle does. */
 export function setTheme(dark: boolean) {
-  document.documentElement.classList.toggle("dark", dark);
+  const html = document.documentElement;
+  html.classList.toggle("dark", dark);
+  html.style.backgroundColor = dark ? "#0a0a0a" : "#f9fafb";
   try {
     localStorage.setItem("theme", dark ? "dark" : "light");
   } catch {

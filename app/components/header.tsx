@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { OPEN_PALETTE_EVENT } from "./CommandPalette";
+import ThemeIcon from "./ThemeIcon";
+import { toggleThemeFrom } from "../lib/themeSwitch";
 
 export default function Header() {
   const pathname = usePathname();
@@ -46,13 +48,6 @@ export default function Header() {
     if (menuOpen) document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [menuOpen]);
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    setIsDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-  };
 
   const navItems = [
     { href: "/resume", label: "resume" },
@@ -133,12 +128,13 @@ export default function Header() {
             {mounted && (
               <button
                 type="button"
-                onClick={toggleTheme}
-                className="text-xs transition-colors duration-150 hover:opacity-75"
+                onClick={(e) => toggleThemeFrom(e.currentTarget)}
+                className="inline-flex items-center justify-center w-8 h-8 -m-1.5 rounded-full hover:opacity-75"
                 style={{ color: toggleColor }}
                 aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+                title={`Switch to ${isDark ? "light" : "dark"} theme`}
               >
-                {isDark ? "light" : "dark"}
+                <ThemeIcon moon={isDark} />
               </button>
             )}
 
