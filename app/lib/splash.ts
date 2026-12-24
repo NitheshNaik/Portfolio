@@ -44,13 +44,11 @@ export function createSplash(x: number, y: number, w: number, h: number) {
   const body = (p: number) =>
     reach * (0.17 * easeOut(p / 0.25) + 1.2 * clamp01((p - 0.15) / 0.85) ** 2.1);
 
-  /** Outline at progress p, pulled in by `inset` pixels. */
-  const outline = (p: number, inset = 0): string => {
+  /** Distance from the centre to the goo's edge at progress p, by angle. */
+  const edgeAt = (p: number) => {
     const base = body(p);
     const grown = tendrils.map((t) => t.length * easeOut((p - t.delay) / 0.4));
-    const points: Point[] = [];
-    for (let i = 0; i < SAMPLES; i++) {
-      const a = (i / SAMPLES) * TAU;
+    return (a: number) => {
       let r =
         base *
         (1 + 0.09 * Math.sin(3 * a + phase[0]) + 0.06 * Math.sin(8 * a + phase[1]));
@@ -58,12 +56,30 @@ export function createSplash(x: number, y: number, w: number, h: number) {
         const off = Math.atan2(Math.sin(a - t.angle), Math.cos(a - t.angle)) / t.width;
         if (Math.abs(off) < 4) r += grown[k] * Math.exp(-(Math.abs(off) ** 1.6));
       });
-      r = Math.max(0, r - inset);
-      // bend the tendrils so they writhe instead of pointing straight out
-      const bent = a + 0.1 * Math.sin((r / reach) * 7 + phase[2]);
+      return r;
+    };
+  };
+
+  // bends the tendrils so they writhe instead of pointing straight out
+  const bend = (r: number) => 0.1 * Math.sin((r / reach) * 7 + phase[2]);
+
+  /** Outline at progress p, pulled in by `inset` pixels. */
+  const outline = (p: number, inset = 0): string => {
+    const edge = edgeAt(p);
+    const points: Point[] = [];
+    for (let i = 0; i < SAMPLES; i++) {
+      const a = (i / SAMPLES) * TAU;
+      const r = Math.max(0, edge(a) - inset);
+      const bent = a + bend(r);
       points.push([x + Math.cos(bent) * r, y + Math.sin(bent) * r]);
     }
     return smoothPath(points);
+  };
+
+  /** Whether the goo has reached a point on screen by progress p. */
+  const covers = (px: number, py: number, p: number): boolean => {
+    const r = Math.hypot(px - x, py - y);
+    return edgeAt(p)(Math.atan2(py - y, px - x) - bend(r)) >= r;
   };
 
   /** Paints the goo between the outline at p and the opening at `hole`. */
@@ -118,5 +134,5 @@ export function createSplash(x: number, y: number, w: number, h: number) {
     }
   };
 
-  return { outline, draw };
+  return { outline, covers, draw };
 }

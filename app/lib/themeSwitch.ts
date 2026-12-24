@@ -5,6 +5,16 @@ const SPLASH_MS = 1100;
 /** How far the new theme trails behind the front of the goo (share of the splash). */
 const LAG = 0.14;
 
+/** Fired when the goo bursts, so other parts of the page can get splashed. */
+export const SPLASH_EVENT = "theme-splash";
+export type SplashDetail = {
+  /**
+   * Has the goo reached this viewport point at frame time `now`?
+   * null once the splash is over.
+   */
+  hits: (x: number, y: number, now: number) => boolean | null;
+};
+
 let running = 0;
 
 /**
@@ -73,9 +83,19 @@ export function toggleThemeFrom(origin: HTMLElement) {
       reveal.pause();
 
       let start = 0;
+      const progress = (now: number) => ((now - start) / SPLASH_MS) * (1 + LAG);
       const frame = (now: number) => {
-        start ||= now;
-        const p = ((now - start) / SPLASH_MS) * (1 + LAG);
+        if (!start) {
+          start = now;
+          const detail: SplashDetail = {
+            hits: (px, py, at) => {
+              const p = progress(at);
+              return p > 1 + LAG ? null : splash.covers(px, py, p);
+            },
+          };
+          window.dispatchEvent(new CustomEvent(SPLASH_EVENT, { detail }));
+        }
+        const p = progress(now);
         if (p >= 1 + LAG) {
           reveal.cancel();
           transition.skipTransition();
