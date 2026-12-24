@@ -1,41 +1,20 @@
+import { createSplash } from "./splash";
 import { setTheme } from "./useIsDark";
 
-const SPREAD_MS = 550;
+const SPLASH_MS = 1100;
+/** How far the new theme trails behind the front of the goo (share of the splash). */
+const LAG = 0.14;
 
-let audio: AudioContext | null = null;
-let latest = 0;
-
-/** Soft synthesized "tick": pitch rises for light, falls for dark. */
-function playToggleSound(dark: boolean) {
-  try {
-    audio ??= new AudioContext();
-    void audio.resume();
-    const t = audio.currentTime + 0.01;
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(dark ? 620 : 440, t);
-    osc.frequency.exponentialRampToValueAtTime(dark ? 330 : 780, t + 0.09);
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-    osc.connect(gain).connect(audio.destination);
-    osc.start(t);
-    osc.stop(t + 0.18);
-  } catch {
-    /* audio unavailable: the toggle still works */
-  }
-}
+let running = 0;
 
 /**
- * Flips the theme with a click sound, and spreads the new theme out in a circle
- * from `origin`. Falls back to a plain switch when view transitions aren't
- * supported or the visitor prefers reduced motion.
+ * Flips the theme with a splash: black goo bursts out of `origin` and the new
+ * theme opens up behind it. Falls back to a plain switch when view transitions
+ * aren't supported or the visitor prefers reduced motion.
  */
 export function toggleThemeFrom(origin: HTMLElement) {
   const html = document.documentElement;
   const dark = !html.classList.contains("dark");
-  playToggleSound(dark);
 
   if (
     typeof document.startViewTransition !== "function" ||
@@ -46,19 +25,33 @@ export function toggleThemeFrom(origin: HTMLElement) {
   }
 
   const box = origin.getBoundingClientRect();
-  const x = box.left + box.width / 2;
-  const y = box.top + box.height / 2;
-  const radius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y),
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const splash = createSplash(
+    box.left + box.width / 2,
+    box.top + box.height / 2,
+    w,
+    h,
   );
 
-  const id = ++latest;
-  // Turns off the global colour fades (globals.css) so the circle's edge is crisp.
+  // The goo is its own view-transition layer, above both page snapshots.
+  const canvas = document.createElement("canvas");
+  const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
+  canvas.className = "theme-splash";
+  canvas.setAttribute("aria-hidden", "true");
+  const ctx = canvas.getContext("2d");
+  ctx?.scale(scale, scale);
+
+  const id = ++running;
+  let raf = 0;
+  // Turns off the global colour fades (globals.css) so the edge stays crisp.
   html.setAttribute("data-theme-switching", "");
 
   const transition = document.startViewTransition(async () => {
     setTheme(dark);
+    document.body.append(canvas);
     // Components pick the theme up through MutationObservers; let React re-render
     // before the new snapshot. (requestAnimationFrame is paused in here.)
     await new Promise((resolve) => setTimeout(resolve, 40));
@@ -66,28 +59,43 @@ export function toggleThemeFrom(origin: HTMLElement) {
 
   transition.ready
     .then(() => {
-      html.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${radius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: SPREAD_MS,
-          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-          fill: "both",
-          pseudoElement: "::view-transition-new(root)",
-        },
-      );
+      const clip = (hole: number) => {
+        const clipPath =
+          hole > 0 ? `path("${splash.outline(hole)}")` : 'path("M0 0Z")';
+        return [{ clipPath }, { clipPath }];
+      };
+      // Paused, so it holds the transition open while each frame sets the shape.
+      const reveal = html.animate(clip(0), {
+        duration: SPLASH_MS,
+        fill: "both",
+        pseudoElement: "::view-transition-new(root)",
+      });
+      reveal.pause();
+
+      let start = 0;
+      const frame = (now: number) => {
+        start ||= now;
+        const p = ((now - start) / SPLASH_MS) * (1 + LAG);
+        if (p >= 1 + LAG) {
+          reveal.cancel();
+          transition.skipTransition();
+          return;
+        }
+        (reveal.effect as KeyframeEffect).setKeyframes(clip(p - LAG));
+        if (ctx) splash.draw(ctx, p, p - LAG);
+        raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
     })
     .catch(() => {
-      /* skipped by a newer toggle or a hidden tab: theme is already applied */
+      /* skipped, e.g. by a hidden tab: the theme is already applied */
     });
 
   transition.finished
     .catch(() => {})
     .finally(() => {
-      if (id === latest) html.removeAttribute("data-theme-switching");
+      cancelAnimationFrame(raf);
+      canvas.remove();
+      if (id === running) html.removeAttribute("data-theme-switching");
     });
 }
