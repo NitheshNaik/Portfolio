@@ -43,7 +43,6 @@ export interface ReplaySong {
 export interface ReplayGenre {
   rank: number;
   name: string;
-  count?: number;
 }
 
 export interface MusicStatsData {
@@ -527,14 +526,13 @@ function PaginationBar({
 
 const SONGS_PER_PAGE = 12;
 const DEFAULT_VISIBLE_ALBUMS = 5;
-const DEFAULT_VISIBLE_GENRES = 5;
+const TOP_GENRES = 5;
 
 export default function MusicPage({ data }: { data: MusicStatsData }) {
   const [isDark, setIsDark] = useState(false);
   const [showAllArtists, setShowAllArtists] = useState(false);
   const [showAllAlbums, setShowAllAlbums] = useState(false);
   const [showAllSongs, setShowAllSongs] = useState(false);
-  const [showAllGenres, setShowAllGenres] = useState(false);
   const [songsPage, setSongsPage] = useState(1);
   const songsSectionRef = useRef<HTMLElement>(null);
 
@@ -569,13 +567,7 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
     [data.topAlbums, showAllAlbums],
   );
 
-  const visibleGenres = useMemo(
-    () =>
-      showAllGenres
-        ? data.topGenres
-        : data.topGenres.slice(0, DEFAULT_VISIBLE_GENRES),
-    [data.topGenres, showAllGenres],
-  );
+  const visibleGenres = data.topGenres.slice(0, TOP_GENRES);
 
   const totalSongPages = Math.max(
     1,
@@ -680,8 +672,8 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                 animation: "fadeup 0.5s ease 0.8s forwards",
               }}
             >
-              Apple Music Replay {data.year} &mdash; this year&apos;s most
-              played artists, albums, songs, and genres on repeat.
+              What I&apos;ve had on repeat in {data.year}: my most played artists,
+              albums, songs, and genres, from my Apple Music Replay.
             </p>
           </section>
 
@@ -695,7 +687,7 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                       className="text-[10px] tracking-[0.25em] font-semibold"
                       style={{ color: accent }}
                     >
-                      {`// TOP ARTISTS OF ${data.year}`}
+                      {`// MY TOP ARTISTS OF ${data.year}`}
                     </p>
                     {data.topArtists.length > 4 && (
                       <button
@@ -744,7 +736,7 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                       className="text-[10px] tracking-[0.25em] font-semibold"
                       style={{ color: accent }}
                     >
-                      {`// TOP ALBUMS OF ${data.year}`}
+                      {`// MY TOP ALBUMS OF ${data.year}`}
                     </p>
                     {data.topAlbums.length > DEFAULT_VISIBLE_ALBUMS && (
                       <button
@@ -794,7 +786,7 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                         className="text-[10px] tracking-[0.25em] font-semibold"
                         style={{ color: accent }}
                       >
-                        {`// TOP SONGS OF ${data.year}`}
+                        {`// MY TOP SONGS OF ${data.year}`}
                       </p>
                       <p className="text-[11px] mt-1" style={{ color: textMid }}>
                         {showAllSongs
@@ -864,29 +856,12 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
           {data.topGenres.length > 0 && (
             <FadeSection delay={65}>
               <section className="mb-12">
-                <div className="flex items-center justify-between gap-4 mb-5">
-                  <p
-                    className="text-[10px] tracking-[0.25em] font-semibold"
-                    style={{ color: accent }}
-                  >
-                    {`// TOP GENRES OF ${data.year}`}
-                  </p>
-                  {data.topGenres.length > DEFAULT_VISIBLE_GENRES && (
-                    <button
-                      onClick={() => setShowAllGenres((v) => !v)}
-                      className="text-[11px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer hover:opacity-80"
-                      style={{
-                        borderColor: isDark ? "#2a2a2a" : "#e5e7eb",
-                        background: isDark ? "#111" : "#fff",
-                        color: showAllGenres ? accent : textMid,
-                      }}
-                    >
-                      {showAllGenres
-                        ? `Show top ${DEFAULT_VISIBLE_GENRES}`
-                        : `View all ${data.topGenres.length} ›`}
-                    </button>
-                  )}
-                </div>
+                <p
+                  className="text-[10px] tracking-[0.25em] font-semibold mb-5"
+                  style={{ color: accent }}
+                >
+                  {`// MY TOP GENRES OF ${data.year}`}
+                </p>
 
                 <div
                   className="relative rounded-2xl overflow-hidden p-6 sm:p-8"
@@ -911,37 +886,26 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                       return (
                         <div
                           key={genre.name}
-                          className="flex items-baseline justify-between gap-4"
+                          className="flex items-baseline gap-3.5 min-w-0"
                         >
-                          <div className="flex items-baseline gap-3.5 min-w-0">
-                            <span
-                              className="font-mono text-xs w-4 flex-shrink-0"
-                              style={{
-                                color: accent,
-                                opacity: idx === 0 ? 1 : 0.75,
-                              }}
-                            >
-                              {String(genre.rank).padStart(2, "0")}
-                            </span>
-                            <span
-                              className="font-sans text-2xl sm:text-3xl font-bold tracking-tight leading-tight truncate"
-                              style={{
-                                color: textPri,
-                                opacity,
-                              }}
-                            >
-                              {genre.name}
-                            </span>
-                          </div>
-                          {typeof genre.count === "number" && (
-                            <span
-                              className="font-mono text-[11px] flex-shrink-0"
-                              style={{ color: textMid }}
-                            >
-                              {genre.count}{" "}
-                              {genre.count === 1 ? "track" : "tracks"}
-                            </span>
-                          )}
+                          <span
+                            className="font-mono text-xs w-4 flex-shrink-0"
+                            style={{
+                              color: accent,
+                              opacity: idx === 0 ? 1 : 0.75,
+                            }}
+                          >
+                            {String(genre.rank).padStart(2, "0")}
+                          </span>
+                          <span
+                            className="font-sans text-2xl sm:text-3xl font-bold tracking-tight leading-tight truncate"
+                            style={{
+                              color: textPri,
+                              opacity,
+                            }}
+                          >
+                            {genre.name}
+                          </span>
                         </div>
                       );
                     })}

@@ -3,9 +3,9 @@ import type {
   MusicStatsData,
   ReplayAlbum,
   ReplayArtist,
-  ReplayGenre,
   ReplaySong,
 } from "../components/Musicpage";
+import replayInput from "../../content/replay-input.json";
 
 type RawSongEntry = {
   title?: unknown;
@@ -142,25 +142,12 @@ export function buildMusicDataFromCache(
   }
   const topAlbums = Array.from(albumMap.values());
 
-  // 4. Aggregate unique genres sorted by track count descending
-  const genreCounts = new Map<string, number>();
-  for (const song of topSongs) {
-    if (!song.genre) continue;
-    genreCounts.set(song.genre, (genreCounts.get(song.genre) ?? 0) + 1);
-  }
-  const topGenres: ReplayGenre[] = Array.from(genreCounts.entries())
-    .sort((a, b) => b[1] - a[1])
-    .map(([name, count], idx) => ({
-      rank: idx + 1,
-      name,
-      count,
-    }));
-
   return {
     year: 2026,
     topArtists,
     topAlbums,
     topSongs,
-    topGenres,
+    // Ranked by Apple Music Replay itself, not derived from the cached songs
+    topGenres: replayInput.topGenres,
   };
 }
