@@ -13,7 +13,7 @@ export type Project = {
   highlights: string[];
   github?: string;
   live?: string;
-  /** Screenshot under /public (live projects only). */
+  /** Screenshot under /public, ideally 16:10 (1280x800). */
   image?: string;
   /** Short note shown under the live link, e.g. cold-start warnings. */
   liveNote?: string;
@@ -89,7 +89,7 @@ export const PROJECTS: Project[] = [
     ],
     github: "https://github.com/NitheshNaik/Namma-Discover",
     live: "https://namma-discover.vercel.app",
-    image: "/projects/namma-discover.png",
+    image: "/projects/namma-discover-app.png",
     span: "wide",
   },
   {
@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
     ],
     github: "https://github.com/NitheshNaik/Vriddhi",
     live: "https://vriddhi-mauve.vercel.app",
-    image: "/projects/vriddhi.png",
+    image: "/projects/vriddhi-landing.png",
     span: "wide",
   },
   {
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
     ],
     github: "https://github.com/NitheshNaik/job-tracker",
     live: "https://job-tracker-chi-five.vercel.app",
-    image: "/projects/trackr.png",
+    image: "/projects/trackr-landing.png",
     span: "wide",
   },
   {
@@ -142,6 +142,7 @@ export const PROJECTS: Project[] = [
       "Live dashboard with provider capacity bars and sent / failed / pending counters.",
     ],
     github: "https://github.com/NitheshNaik/mail-gun",
+    image: "/projects/mailgun-app.png",
     span: "wide",
   },
   {
