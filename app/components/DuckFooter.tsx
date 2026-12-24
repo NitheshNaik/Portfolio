@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /* ─────────────────────────────────────────────────────────────
    DuckFooter
-   Pixel duck drifting through a dot-field. Follows the cursor.
+   Pixel duck drifting through a dot-field. Follows the cursor,
+   or swims to wherever you tap.
    Themed by isDark + accent.
    ───────────────────────────────────────────────────────────── */
 
@@ -33,6 +34,8 @@ const DUCK = [
 const FEET_B = ".....o.o....";
 const DEPTH = [8, 16, 28];
 const PX = 4;
+const MAX_SPEED = 45; // px per second
+const EASE = 0.6; // share of the remaining distance per second; lower = lazier
 
 function hexToRgb(hex: string): string {
   const h = hex.replace("#", "");
@@ -99,6 +102,7 @@ export default function DuckFooter({
       dx: 0,
       dy: 0,
       face: 1,
+      last: 0,
       pt: { x: 0, y: 0, t: -99999 },
     };
 
@@ -195,15 +199,24 @@ export default function DuckFooter({
         ctx.fill();
       });
 
-      let tx = near ? s.pt.x : w / 2 + Math.cos(t * 0.0005) * w * 0.3;
-      let ty = near ? s.pt.y : h * 0.42 + Math.sin(t * 0.0008) * h * 0.16;
+      let tx = near ? s.pt.x : w / 2 + Math.cos(t * 0.00025) * w * 0.3;
+      let ty = near ? s.pt.y : h * 0.42 + Math.sin(t * 0.0004) * h * 0.16;
       tx = Math.max(54, Math.min(w - 54, tx));
       ty = Math.max(50, Math.min(h - 72, ty));
       const vx = tx - s.dx;
       const vy = ty - s.dy;
-      const moving = Math.hypot(vx, vy) > 5;
-      s.dx += vx * 0.012;
-      s.dy += vy * 0.012;
+      const dist = Math.hypot(vx, vy);
+      const moving = dist > 5;
+      // keep the target alive until the duck gets there
+      if (near && moving) s.pt.t = t;
+      // time-based, so it swims at the same pace on 60Hz and 120Hz screens
+      const dt = Math.min(Math.max(t - s.last, 0), 50) / 1000;
+      s.last = t;
+      if (dist > 0) {
+        const step = Math.min(dist * EASE, MAX_SPEED) * dt;
+        s.dx += (vx / dist) * step;
+        s.dy += (vy / dist) * step;
+      }
       if (Math.abs(vx) > 4) s.face = vx > 0 ? 1 : -1;
 
       const last = s.trail[s.trail.length - 1];
@@ -270,10 +283,18 @@ export default function DuckFooter({
 
     const onMove = (e: PointerEvent) => {
       const b = cv.getBoundingClientRect();
-      s.pt = { x: e.clientX - b.left, y: e.clientY - b.top, t: performance.now() };
+      s.pt = {
+        x: e.clientX - b.left,
+        y: e.clientY - b.top,
+        t: performance.now(),
+      };
     };
-    const onLeave = () => {
+    const release = () => {
       s.pt.t = -99999;
+    };
+    // Touch pointers "leave" as soon as the finger lifts; only a mouse really left.
+    const onLeave = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") release();
     };
 
     resize();
@@ -289,7 +310,10 @@ export default function DuckFooter({
     });
     io.observe(cv);
 
+    cv.addEventListener("pointerdown", onMove);
     cv.addEventListener("pointermove", onMove);
+    // the browser took the touch over to scroll the page: not a tap
+    cv.addEventListener("pointercancel", release);
     cv.addEventListener("pointerleave", onLeave);
     start();
 
@@ -297,7 +321,9 @@ export default function DuckFooter({
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      cv.removeEventListener("pointerdown", onMove);
       cv.removeEventListener("pointermove", onMove);
+      cv.removeEventListener("pointercancel", release);
       cv.removeEventListener("pointerleave", onLeave);
       redrawRef.current = null;
     };
@@ -310,7 +336,7 @@ export default function DuckFooter({
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label="A pixel duck that follows your cursor."
+        aria-label="A pixel duck that follows your cursor or taps."
         className="block w-full cursor-default"
         style={{ height: 250 }}
       />
