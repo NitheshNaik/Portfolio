@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Header from "./header";
 import Link from "next/link";
+import { MINT } from "../lib/pops";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const TECHS = [
@@ -137,6 +138,7 @@ function EducationCard({
   accent: string;
   textMid: string;
 }) {
+  const bodyText = isDark ? textMid : "#4b5563";
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -144,15 +146,15 @@ function EducationCard({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: isDark ? "#111" : "#fff",
+        background: isDark ? "#111" : MINT.bg,
         border: `1px solid ${
           hovered
             ? isDark
               ? "#2a2a2a"
-              : "#d1d5db"
+              : accent
             : isDark
               ? "#1a1a1a"
-              : "#e5e7eb"
+              : `${MINT.border}99`
         }`,
         borderRadius: "12px",
         padding: "1.1rem 1.25rem",
@@ -164,7 +166,7 @@ function EducationCard({
     >
       <p
         className="text-[10px] tracking-[0.2em] mb-2"
-        style={{ color: accent }}
+        style={{ color: isDark ? accent : MINT.text }}
       >
         {period}
       </p>
@@ -174,10 +176,10 @@ function EducationCard({
       >
         {title}
       </h3>
-      <p className="text-sm mb-2" style={{ color: textMid }}>
+      <p className="text-sm mb-2" style={{ color: bodyText }}>
         {subtitle}
       </p>
-      <p className="text-xs leading-relaxed" style={{ color: textMid }}>
+      <p className="text-xs leading-relaxed" style={{ color: bodyText }}>
         {detail}
       </p>
     </div>
@@ -215,10 +217,10 @@ export default function HomePage() {
     });
   };
 
-  const accent = isDark ? "#4ade80" : "#16a34a";
+  const accent = isDark ? "#4ade80" : "#15803d";
   const divider = isDark ? "#1f2937" : "#e5e7eb";
   const textPri = isDark ? "#f0f0f0" : "#111827";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
   const dotLine = isDark ? "#1f2937" : "#e5e7eb";
 
   return (
@@ -289,7 +291,11 @@ export default function HomePage() {
                 <Link
                   href="/project"
                   className="px-5 py-2 text-sm rounded transition-opacity hover:opacity-75"
-                  style={{ border: `1px solid ${accent}`, color: accent }}
+                  style={{
+                    border: `1px solid ${accent}`,
+                    background: isDark ? "transparent" : MINT.bg,
+                    color: isDark ? accent : MINT.text,
+                  }}
                 >
                   View Projects →
                 </Link>
@@ -297,8 +303,9 @@ export default function HomePage() {
                   href="/resume"
                   className="px-5 py-2 text-sm rounded transition-opacity hover:opacity-75"
                   style={{
-                    border: `1px solid ${isDark ? "#374151" : "#d1d5db"}`,
-                    color: textMid,
+                    border: `1px solid ${isDark ? "#374151" : MINT.border}`,
+                    background: isDark ? "transparent" : MINT.bg,
+                    color: isDark ? textMid : MINT.text,
                   }}
                 >
                   Resume
@@ -326,9 +333,9 @@ export default function HomePage() {
                       key={tech}
                       className="px-3 py-1.5 text-xs rounded-full"
                       style={{
-                        border: `1px solid ${isDark ? "#2a2a2a" : "#e5e7eb"}`,
-                        background: isDark ? "#111" : "#fff",
-                        color: isDark ? "#d1d5db" : "#374151",
+                        border: `1px solid ${isDark ? "#2a2a2a" : MINT.border}`,
+                        background: isDark ? "#111" : MINT.bg,
+                        color: isDark ? "#d1d5db" : MINT.text,
                       }}
                     >
                       {tech}
@@ -487,7 +494,7 @@ export default function HomePage() {
 
                             <p
                               className="text-xs mt-1"
-                              style={{ color: "#9ca3af" }}
+                              style={{ color: isDark ? "#9ca3af" : "#4b5563" }}
                             >
                               {exp.role} · {exp.period} · {exp.location}
                             </p>
@@ -531,7 +538,7 @@ export default function HomePage() {
 
                 <p
                   className="text-sm mt-2"
-                  style={{ color: isDark ? "#4b5563" : "#9ca3af" }}
+                  style={{ color: isDark ? "#4b5563" : "#6b7280" }}
                 >
                   ...and there&apos;s a lot more on the horizon.
                 </p>
@@ -583,7 +590,7 @@ export default function HomePage() {
             {/* ── CONTACT ── */}
             <FadeSection>
               <section className="text-center">
-                <p className="text-sm mb-1" style={{ color: "#9ca3af" }}>
+                <p className="text-sm mb-1" style={{ color: isDark ? "#9ca3af" : "#4b5563" }}>
                   Based in Bengaluru —
                 </p>
                 <p className="text-sm mb-8" style={{ color: textMid }}>
@@ -597,7 +604,7 @@ export default function HomePage() {
 
                 <p
                   className="text-[10px] tracking-[0.25em] uppercase mb-5"
-                  style={{ color: isDark ? "#374151" : "#d1d5db" }}
+                  style={{ color: isDark ? "#374151" : "#6b7280" }}
                 >
                   Find Me On
                 </p>
@@ -634,7 +641,7 @@ export default function HomePage() {
                       <Icon
                         size={22}
                         className="transition-colors duration-200 group-hover:opacity-100"
-                        style={{ color: textMid }}
+                        style={{ color: isDark ? textMid : MINT.text }}
                       />
                       <span
                         className="text-xs transition-colors duration-200"
@@ -648,7 +655,7 @@ export default function HomePage() {
 
                 <p
                   className="text-xs"
-                  style={{ color: isDark ? "#1f2937" : "#d1d5db" }}
+                  style={{ color: isDark ? "#1f2937" : "#6b7280" }}
                 >
                   © {new Date().getFullYear()} Nithesh Naik — v1.0.0
                 </p>

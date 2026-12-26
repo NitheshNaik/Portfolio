@@ -4,6 +4,7 @@
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Header from "./header";
+import { MINT } from "../lib/pops";
 import { remoteImageLoader } from "../lib/imageLoaders";
 
 // ─── types ───────────────────────────────────────────────────────────────────
@@ -234,10 +235,10 @@ function AlbumCard({
   accent: string;
   isDark: boolean;
 }) {
-  const cardBg = isDark ? "#111" : "#fff";
-  const borderCol = isDark ? "#222" : "#e5e7eb";
+  const cardBg = isDark ? "#111" : MINT.bg;
+  const borderCol = isDark ? "#222" : MINT.border;
   const textPri = isDark ? "#f0f0f0" : "#111827";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
   const hasMinutes = typeof album.minutes === "number" && album.minutes > 0;
 
   const content = (
@@ -275,7 +276,7 @@ function AlbumCard({
         <div className="flex items-center justify-between gap-1.5 mb-0.5">
           <span
             className="font-sans text-sm font-bold leading-none"
-            style={{ color: album.rank === 1 ? accent : textPri }}
+            style={{ color: isDark ? (album.rank === 1 ? accent : textPri) : MINT.text }}
           >
             {album.rank}
           </span>
@@ -299,7 +300,7 @@ function AlbumCard({
         {hasMinutes ? (
           <p
             className="text-[10px] mt-auto pt-1.5 font-mono"
-            style={{ color: accent }}
+            style={{ color: isDark ? accent : MINT.text }}
           >
             {album.minutes} minutes
           </p>
@@ -345,7 +346,7 @@ function SongRow({
   showBorder: boolean;
 }) {
   const textPri = isDark ? "#f0f0f0" : "#111827";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
   const divider = isDark ? "#1f2937" : "#e5e7eb";
   const hasPlays = typeof song.plays === "number" && song.plays > 0;
 
@@ -383,7 +384,12 @@ function SongRow({
       {/* Rank */}
       <span
         className="w-5 text-center font-sans text-xs font-semibold flex-shrink-0 tabular-nums"
-        style={{ color: song.rank <= 3 ? accent : textMid }}
+        style={{ color: isDark
+            ? song.rank <= 3
+              ? accent
+              : textMid
+            : MINT.text,
+        }}
       >
         {song.rank}
       </span>
@@ -423,7 +429,7 @@ function SongRow({
         href={song.appleMusicUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="block rounded-md hover:bg-white/[0.03] transition-colors"
+        className={`block rounded-md transition-colors ${isDark ? "hover:bg-white/[0.03]" : "hover:bg-green-100/60"}`}
       >
         {rowInner}
       </a>
@@ -451,10 +457,10 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
     return () => observer.disconnect();
   }, []);
 
-  const accent = isDark ? "#4ade80" : "#16a34a";
+  const accent = isDark ? "#4ade80" : "#15803d";
   const divider = isDark ? "#1f2937" : "#e5e7eb";
   const textPri = isDark ? "#f0f0f0" : "#111827";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
 
   // two columns, read top to bottom
   const half = Math.ceil(data.topSongs.length / 2);
@@ -656,20 +662,22 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                     border: `1px solid ${isDark ? "#232a25" : "#d1d5db"}`,
                     background: isDark
                       ? "radial-gradient(circle at 12% 30%, rgba(217, 119, 6, 0.24) 0%, rgba(16, 185, 129, 0.16) 42%, rgba(17, 17, 17, 0.96) 80%)"
-                      : "radial-gradient(circle at 12% 30%, rgba(217, 119, 6, 0.16) 0%, rgba(22, 163, 74, 0.14) 45%, rgba(255, 255, 255, 0.98) 85%)",
+                      : "radial-gradient(circle at 12% 30%, #bbf7d0 0%, #dcfce7 45%, #f0fdf4 85%)",
                   }}
                 >
                   <div
                     className="absolute -right-12 -top-12 w-56 h-56 rounded-full pointer-events-none blur-3xl opacity-35"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(74,222,128,0.45), rgba(245,158,11,0.2), transparent 70%)",
+                        isDark
+                          ? "radial-gradient(circle, rgba(74,222,128,0.45), rgba(245,158,11,0.2), transparent 70%)"
+                          : "radial-gradient(circle, rgba(74,222,128,0.45), transparent 70%)",
                     }}
                   />
 
                   <div className="relative z-10 flex flex-col gap-2 sm:gap-2.5">
                     {data.topGenres.map((genre, idx) => {
-                      const opacity = Math.max(0.45, 1 - idx * 0.1);
+                      const opacity = Math.max(isDark ? 0.45 : 0.7, 1 - idx * 0.1);
                       return (
                         <div
                           key={genre.name}
@@ -678,8 +686,8 @@ export default function MusicPage({ data }: { data: MusicStatsData }) {
                           <span
                             className="font-mono text-xs w-4 flex-shrink-0"
                             style={{
-                              color: accent,
-                              opacity: idx === 0 ? 1 : 0.75,
+                              color: isDark ? accent : MINT.text,
+                              opacity: isDark && idx > 0 ? 0.75 : 1,
                             }}
                           >
                             {String(genre.rank).padStart(2, "0")}

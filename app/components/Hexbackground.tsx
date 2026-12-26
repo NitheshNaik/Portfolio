@@ -310,6 +310,7 @@ export default function HexBackground({
   return (
     <canvas
       ref={canvasRef}
+      className="hex-background"
       style={{
         position: "fixed",
         inset: 0,

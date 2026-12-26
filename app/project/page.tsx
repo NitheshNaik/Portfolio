@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import Image from "next/image";
 import Header from "../components/header";
+import { MINT } from "../lib/pops";
 import { PROJECTS, FILTERS, type Project } from "../lib/projects";
 
 type FilterId = (typeof FILTERS)[number]["id"];
@@ -213,15 +214,15 @@ function ProjectCard({
       className="project-card"
       style={{
         gridColumn: project.span === "wide" ? "span 2" : "span 1",
-        background: t.isDark ? "#111" : "#fff",
+        background: t.isDark ? "#111" : MINT.bg,
         border: `1px solid ${
           hovered
             ? t.isDark
               ? "#2a2a2a"
-              : "#d1d5db"
+              : t.accent
             : t.isDark
               ? "#1a1a1a"
-              : "#e5e7eb"
+              : `${MINT.border}99`
         }`,
         borderRadius: "12px",
         padding: "1.1rem 1.25rem",
@@ -305,9 +306,9 @@ function ProjectCard({
                 borderRadius: "4px",
                 background: t.isDark
                   ? "rgba(255, 255, 255, 0.04)"
-                  : "rgba(0, 0, 0, 0.03)",
-                border: `1px solid ${t.isDark ? "#262626" : "#e5e7eb"}`,
-                color: t.accent,
+                  : "rgba(255, 255, 255, 0.7)",
+                border: `1px solid ${t.isDark ? "#262626" : MINT.border}`,
+                color: t.isDark ? t.accent : MINT.text,
                 display: "inline-block",
               }}
             >
@@ -320,7 +321,7 @@ function ProjectCard({
           style={{
             fontSize: "12px",
             lineHeight: 1.6,
-            color: t.textMid,
+            color: t.isDark ? t.textMid : t.textDim,
             marginBottom: "12px",
           }}
         >
@@ -571,9 +572,9 @@ function DetailPanel({
                 key={s}
                 className="px-2.5 py-1 text-[11px] rounded-full"
                 style={{
-                  border: `1px solid ${chipBorder}`,
-                  background: t.isDark ? "#111" : "#f9fafb",
-                  color: t.isDark ? "#d1d5db" : "#374151",
+                  border: `1px solid ${t.isDark ? chipBorder : MINT.border}`,
+                  background: t.isDark ? "#111" : MINT.bg,
+                  color: t.isDark ? "#d1d5db" : MINT.text,
                 }}
               >
                 {s}
@@ -712,12 +713,12 @@ export default function Projects() {
 
   const t: Theme = {
     isDark,
-    accent: isDark ? "#4ade80" : "#16a34a",
+    accent: isDark ? "#4ade80" : "#15803d",
     divider: isDark ? "#1f2937" : "#e5e7eb",
     textPri: isDark ? "#f0f0f0" : "#111827",
-    textMid: isDark ? "#9ca3af" : "#6b7280",
+    textMid: isDark ? "#9ca3af" : "#4b5563",
     // slightly brighter than before so small link text meets contrast guidelines
-    textDim: "#6b7280",
+    textDim: isDark ? "#6b7280" : "#4b5563",
   };
 
   const counts = useMemo(() => {
@@ -859,17 +860,25 @@ export default function Projects() {
                   onClick={() => setFilter(f.id)}
                   className="focus-ring text-[11px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer hover:opacity-80"
                   style={{
-                    borderColor: active
-                      ? t.accent
-                      : isDark
-                        ? "#2a2a2a"
-                        : "#e5e7eb",
-                    background: active
-                      ? `${t.accent}18`
-                      : isDark
-                        ? "#111"
+                    borderColor: isDark
+                      ? active
+                        ? t.accent
+                        : "#2a2a2a"
+                      : active
+                        ? MINT.text
+                        : MINT.border,
+                    background: isDark
+                      ? active
+                        ? `${t.accent}18`
+                        : "#111"
+                      : active
+                        ? MINT.bg
                         : "#fff",
-                    color: active ? t.accent : t.textMid,
+                    color: isDark
+                      ? active
+                        ? t.accent
+                        : t.textMid
+                      : MINT.text,
                   }}
                 >
                   [{f.label}] <span style={{ opacity: 0.6 }}>{counts[f.id]}</span>

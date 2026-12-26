@@ -57,7 +57,7 @@ export default function Header() {
   ];
 
   const navColor = isDark ? "#9ca3af" : "#374151";
-  const activeColor = isDark ? "#4ade80" : "#16a34a";
+  const activeColor = isDark ? "#4ade80" : "#15803d";
   const toggleColor = isDark ? "#6b7280" : "#4b5563";
   const borderColor = isDark ? "#1f2937" : "#e5e7eb";
   const bgColor = isDark ? "rgba(10,10,10,0.92)" : "rgba(249,250,251,0.95)";

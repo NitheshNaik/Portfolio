@@ -4,6 +4,7 @@
 import { useEffect, useState, useRef, useCallback, useMemo } from "react";
 import Image from "next/image";
 import Header from "./header";
+import { MINT } from "../lib/pops";
 import { remoteImageLoader } from "../lib/imageLoaders";
 
 // ─── types ───────────────────────────────────────────────────────────────────
@@ -129,11 +130,11 @@ function StatCard({
   accent: string;
   isDark: boolean;
 }) {
-  const bg = isDark ? "#111" : "#fff";
-  const border = isDark ? "#2a2a2a" : "#e5e7eb";
-  const textPri = isDark ? "#f0f0f0" : "#111827";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
-  const barBg = isDark ? "#1f2937" : "#e5e7eb";
+  const bg = isDark ? "#111" : MINT.bg;
+  const border = isDark ? "#2a2a2a" : MINT.border;
+  const textPri = isDark ? "#f0f0f0" : MINT.text;
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
+  const barBg = isDark ? "#1f2937" : MINT.border;
   return (
     <div
       className="rounded-lg p-4 relative"
@@ -149,7 +150,7 @@ function StatCard({
         <div className="mt-3 h-px w-full rounded" style={{ background: barBg }}>
           <div
             className="h-px rounded transition-all duration-1000"
-            style={{ width: `${Math.min(barPct, 100)}%`, background: accent }}
+            style={{ width: `${Math.min(barPct, 100)}%`, background: isDark ? accent : MINT.text }}
           />
         </div>
       )}
@@ -308,16 +309,6 @@ function BottomSheet({
                 </span>
               </div>
             )}
-            <div
-              style={{
-                position: "absolute",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: 3,
-                background: statusColor,
-              }}
-            />
           </div>
 
           {/* info */}
@@ -471,7 +462,7 @@ function CardBack({
         width: "100%",
         height: "100%",
         background: "#0f0f0f",
-        border: `1px solid ${statusColor}55`,
+        border: "1px solid #2a2a2a",
         borderRadius: 8,
         transform: "rotateY(180deg)",
         backfaceVisibility: "hidden",
@@ -483,15 +474,6 @@ function CardBack({
         overflow: "hidden",
       }}
     >
-      {/* top status bar */}
-      <div
-        style={{
-          height: 3,
-          background: statusColor,
-          flexShrink: 0,
-        }}
-      />
-
       <div
         style={{
           flex: 1,
@@ -733,7 +715,7 @@ function MovieCard({
             overflow: "hidden",
             border: `1px solid ${
               flipped
-                ? statusColor + "44"
+                ? "#2a2a2a"
                 : isDark
                   ? "#1e1e1e"
                   : "#e5e7eb"
@@ -817,19 +799,6 @@ function MovieCard({
               {entry.tmdbRating}
             </div>
           ) : null}
-
-          {/* status bar at bottom */}
-          <div
-            style={{
-              position: "absolute",
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: 3,
-              background: statusColor,
-              zIndex: 2,
-            }}
-          />
 
           {/* flip hint icon */}
           {!flipped && (
@@ -921,7 +890,7 @@ function PaginationBar({
 
   const borderCol = isDark ? "#2a2a2a" : "#e5e7eb";
   const bgCol = isDark ? "#111" : "#f9fafb";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
 
   return (
     <div className="flex items-center justify-center gap-1 sm:gap-2 font-mono text-xs select-none">
@@ -1030,7 +999,7 @@ function CinemaSection({
   const cfg = SECTION_CONFIG[sectionType];
   const color = cfg.color;
   const label = cfg.label;
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
   const borderCol = isDark ? "#1f2937" : "#e5e7eb";
 
   // 20 items per page on mobile (4 cols x 5 rows); itemsPerPage (40 or 24) on desktop
@@ -1182,10 +1151,10 @@ export default function CinemaPage({ data }: { data: MovieStatsData }) {
     return () => observer.disconnect();
   }, []);
 
-  const accent = isDark ? "#4ade80" : "#16a34a";
+  const accent = isDark ? "#4ade80" : "#15803d";
   const divider = isDark ? "#1f2937" : "#e5e7eb";
   const textPri = isDark ? "#f0f0f0" : "#111827";
-  const textMid = isDark ? "#9ca3af" : "#6b7280";
+  const textMid = isDark ? "#9ca3af" : "#4b5563";
 
   const totalTitles = (data.watched?.length || 0) + (data.watchlist?.length || 0);
 
@@ -1375,13 +1344,16 @@ export default function CinemaPage({ data }: { data: MovieStatsData }) {
                     key={g.genre}
                     className="px-3 py-1.5 text-xs rounded-full flex items-center gap-2"
                     style={{
-                      border: `1px solid ${isDark ? "#2a2a2a" : "#e5e7eb"}`,
-                      background: isDark ? "#111" : "#fff",
-                      color: isDark ? "#d1d5db" : "#374151",
+                      border: `1px solid ${isDark ? "#2a2a2a" : MINT.border}`,
+                      background: isDark ? "#111" : MINT.bg,
+                      color: isDark ? "#d1d5db" : MINT.text,
                     }}
                   >
                     {g.genre}
-                    <span style={{ color: accent }} className="text-[10px] font-semibold">
+                    <span
+                      style={{ color: isDark ? accent : MINT.text }}
+                      className="text-[10px] font-semibold"
+                    >
                       {g.count}
                     </span>
                   </span>
