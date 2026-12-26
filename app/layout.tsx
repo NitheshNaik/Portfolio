@@ -15,7 +15,14 @@ export const metadata: Metadata = {
     template: "%s · Nithesh Naik",
   },
   description,
-  icons: "/icons8-oggy-96.svg",
+  // transparent icon: no tab logo, and it replaces the old one browsers cached
+  icons: {
+    icon: {
+      url: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAGklEQVR42u3BAQEAAACCIP+vbkhAAQAAAO8GECAAAcm1w7EAAAAASUVORK5CYII=",
+      type: "image/png",
+      sizes: "32x32",
+    },
+  },
   openGraph: {
     type: "website",
     siteName: "Nithesh Naik",
